@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn Python</title>
+<meta name="claude:search" content="An interactive Python course. Choose a skill level, read short lessons, write and run code in a built-in terminal, and solve a challenge in each lesson to earn XP. Editor-style layout.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f7fa;--card:#fff;--ink:#172033;--soft:#5b657a;--line:#dce1ea;--acc:#2f5fd0;--on:#fff;--good:#127a4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1420;--card:#181f2f;--ink:#e7ebf5;--soft:#9aa5bd;--line:#2c364d;--acc:#8aaeff;--on:#0f1420;--good:#62d69c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1420;--card:#181f2f;--ink:#e7ebf5;--soft:#9aa5bd;--line:#2c364d;--acc:#8aaeff;--on:#0f1420;--good:#62d69c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:.8rem 1.2rem;background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{display:grid;grid-template-columns:14rem minmax(0,1fr);gap:1.2rem;max-width:72rem;margin:auto;padding:1.2rem}
+@media(max-width:46rem){.wrap{grid-template-columns:minmax(0,1fr)}}
+button,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.primary{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+nav button{display:block;width:100%;text-align:left;border:0;background:none}
+nav button[aria-current=true]{background:var(--card);box-shadow:inset 3px 0 var(--acc);font-weight:600}
+nav small{display:block;color:var(--soft);margin:.8rem .7rem .2rem}
+h1{font-size:1.1rem;margin:0}h2{margin:0}
+progress{width:8rem;accent-color:var(--acc);vertical-align:middle}
+.term{background:#0b0f19;color:#e8edf8;border-radius:10px;overflow:hidden;margin:1rem 0}
+.bar{display:flex;gap:.5rem;align-items:center;padding:.5rem .8rem;background:#1a2134}
+.bar span{margin-right:auto}
+.bar button{background:transparent;color:#e8edf8;border-color:#3a4663}
+.bar .primary{background:#35c17a;border-color:#35c17a;color:#06150d}
+textarea,pre{display:block;width:100%;margin:0;padding:.9rem;border:0;background:transparent;color:inherit;font:14px/1.6 'IBM Plex Mono',monospace}
+textarea{resize:vertical;min-height:10rem}
+pre{border-top:1px solid #2c364d;min-height:5rem;max-height:16rem;overflow:auto;white-space:pre-wrap}
+#levels{max-width:34rem;margin:3rem auto;padding:1rem}
+#levels button{display:block;width:100%;text-align:left;margin:.6rem 0;padding:1rem;color:var(--ink)}
+[hidden]{display:none!important}
+:root:root:root{color-scheme:dark;--bg:#0c1030;--card:#151b45;--ink:#eef1ff;--soft:#a3acd9;--line:#2d3670;--acc:#4fd8ff;--on:#07102a;--good:#7cf5b0}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:linear-gradient(#ffffff09 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,#ffffff09 1px,transparent 1px) 0 0/32px 100%,radial-gradient(60rem 30rem at 80% -5%,#3b2a8c,transparent),var(--bg);min-height:100vh}
+header{background:#0c1030e6;border-bottom:2px solid #ffd84d}
+header h1{font-size:1.5rem;color:#ffd84d;text-shadow:0 0 18px #ffd84d80}
+h2{font-size:2rem;line-height:1.2}
+button{transition:border-color .15s,box-shadow .15s}
+button:hover{border-color:var(--acc);box-shadow:0 0 12px #4fd8ff66}
+nav button[aria-current=true]{background:#232c6b;box-shadow:inset 4px 0 #ffd84d}
+.primary{box-shadow:0 4px 0 #1d7f9e}
+.term{border:1px solid var(--acc);box-shadow:0 0 32px #4fd8ff40;background:#060920}
+.bar{background:#11173d}
+.bar .primary{background:#ffd84d;border-color:#ffd84d;color:#171200;box-shadow:none}
+textarea{caret-color:#ffd84d}
+pre{color:var(--good)}
+progress{height:.7rem;accent-color:#ffd84d}
+#levels button{border-left:5px solid #ffd84d}
+.wrap{display:block}
+nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.8rem}
+nav small{grid-column:1/-1;font-size:1.1rem;margin:1rem 0 0}
+nav button{border:1px solid var(--line);background:var(--card);padding:1.2rem}
+#lesson{width:min(48rem,96vw);max-height:92vh;background:var(--bg);color:var(--ink);border:1px solid var(--acc);border-radius:14px;padding:1.2rem}
+#lesson::backdrop{background:#03051acc}
+.top{display:flex;justify-content:space-between;gap:1rem}
+.steps{display:flex;gap:.5rem;margin:1rem 0}
+.steps span{flex:1;border-top:4px solid var(--line);color:var(--soft)}
+.steps [aria-current]{border-color:#ffd84d;color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+<h1>Learn Python</h1>
+<div><span id="stats"></span> <progress id="bar" max="12" value="0" aria-label="Lessons solved"></progress> <select id="lang" aria-label="Language / Jazyk"><option value="en">English</option><option value="sk">Slovenčina</option><option value="cs">Čeština</option></select> <button id="sheetbtn">Cheat sheet</button> <button id="change">Change level</button></div>
+</header>
+<dialog id="sheet" aria-label="Python cheat sheet" style="width:min(44rem,94vw);max-height:85vh;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px">
+<form method="dialog" style="display:flex;justify-content:space-between;gap:1rem"><h2>Cheat sheet</h2><button>Close</button></form>
+<input id="find" type="search" placeholder="Search, e.g. list or loop" aria-label="Search commands" style="width:100%;font:inherit;padding:.4rem;margin:.6rem 0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px">
+<div id="cmds"></div>
+</dialog>
+<section id="levels" hidden>
+<h2>How much Python do you know?</h2>
+<p>We’ll start you in the right place. You can still open any skipped lesson.</p>
+</section>
+<div class="wrap" id="app" hidden>
+<nav id="nav" aria-label="Lessons"></nav>
+<dialog id="lesson" aria-labelledby="title">
+<div class="top"><button id="close">✕ Close</button><button id="help">Cheat sheet</button></div>
+<div class="steps" id="steps"></div>
+<h2 id="title"></h2>
+<div id="explain"><p id="text"></p><p id="more"></p></div>
+<p id="intro"></p>
+<div class="term" id="term">
+<div class="bar"><span>main.py</span><button id="reset">Reset</button><button id="hint">Show solution</button><button id="run" class="primary">Run</button></div>
+<textarea id="code" spellcheck="false" aria-label="Python code"></textarea>
+<pre id="out" aria-live="polite"></pre>
+</div>
+<p id="msg" role="status"></p>
+<div class="top"><button id="back">Back</button><button id="next" class="primary"></button></div>
+</dialog>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script>
+// title, explanation, task, starter, solution, expected output
+const L=[
+["Printing","print() shows text. Put text inside quotes.","Print exactly: I love Python",`print("Hello")`,`print("I love Python")`,"I love Python"],
+["Variables","A variable is a name for a value.","Add one to age and print it.",`age = 12\n`,`age = 12\nprint(age + 1)`,"13"],
+["If statements","if runs a block only when a condition is true. Indent the block.","Print Pass if score is at least 50, otherwise Fail.",`score = 70\n`,`score = 70\nif score >= 50:\n    print("Pass")\nelse:\n    print("Fail")`,"Pass"],
+["Loops","range(1, 4) gives 1, 2, 3. A for loop visits each one.","Print 1 to 5, one per line.",`for i in range(1, 4):\n    print(i)`,`for i in range(1, 6):\n    print(i)`,"1\n2\n3\n4\n5"],
+["Lists","A list holds items in order. Counting starts at 0, and append() adds to the end.","Add \"fish\" and print how many pets there are.",`pets = ["cat", "dog"]\n`,`pets = ["cat", "dog"]\npets.append("fish")\nprint(len(pets))`,"3"],
+["Functions","def creates a function. return sends a value back.","Write double(n), then print double(21).",`def double(n):\n    pass\n`,`def double(n):\n    return n * 2\nprint(double(21))`,"42"],
+["Dictionaries","A dictionary maps keys to values.","Print Ben’s score.",`scores = {"Ana": 90, "Ben": 75}\n`,`scores = {"Ana": 90, "Ben": 75}\nprint(scores["Ben"])`,"75"],
+["Strings","Strings have methods such as upper(). Slicing with [::-1] reverses text.","Print word reversed and in capitals.",`word = "olleh"\n`,`word = "olleh"\nprint(word[::-1].upper())`,"HELLO"],
+["Comprehensions","[x * 2 for x in nums] builds a new list in one line. Add if to filter.","Print the squares of the even numbers in nums.",`nums = [1, 2, 3, 4]\n`,`nums = [1, 2, 3, 4]\nprint([x * x for x in nums if x % 2 == 0])`,"[4, 16]"],
+["Errors","try and except let your program recover from an error.","Dividing by zero crashes. Catch it and print Oops.",`print(1 / 0)`,`try:\n    print(1 / 0)\nexcept ZeroDivisionError:\n    print("Oops")`,"Oops"],
+["Classes","A class bundles data and behaviour. __init__ sets up each object.","Make bark() return Rex says woof, and print it.",`class Dog:\n    def __init__(self, name):\n        self.name = name\n`,`class Dog:\n    def __init__(self, name):\n        self.name = name\n    def bark(self):\n        return self.name + " says woof"\nprint(Dog("Rex").bark())`,"Rex says woof"],
+["Sorting","sorted() accepts a key function, often a lambda.","Print the words from shortest to longest.",`words = ["banana", "fig", "apple"]\n`,`words = ["banana", "fig", "apple"]\nprint(sorted(words, key=lambda w: len(w)))`,"['fig', 'apple', 'banana']"]];
+const G=["Beginner","Basics","Intermediate"];
+const X=[
+["Python runs the lines from top to bottom. Each print() starts a new line.",`print("Hello!")\nprint("This is line two")\nprint(2 + 3)`],
+["Use = to store a value. Storing again replaces the old value. Numbers need no quotes.",`name = "Mia"\ncoins = 5\ncoins = coins + 10\nprint(name, coins)`],
+["Add else for what happens otherwise. >= means “at least” and == means “equal to”.",`temp = 8\nif temp > 20:\n    print("T-shirt")\nelse:\n    print("Jacket")`],
+["The end number of range() is not included. The indented lines repeat.",`for n in range(3, 0, -1):\n    print(n)\nprint("Go!")`],
+["Square brackets create a list and read items from it.",`food = ["pizza", "soup"]\nfood.append("rice")\nprint(food[0], len(food))`],
+["The names in the brackets are inputs. The function runs only when you call it.",`def greet(name):\n    return "Hi " + name\nprint(greet("Sam"))`],
+["Use curly brackets to create one and square brackets with a key to read it.",`ages = {"Leo": 14}\nages["Zoe"] = 15\nprint(ages["Zoe"], len(ages))`],
+["String methods return a new string and leave the original unchanged.",`w = "python"\nprint(w.upper())\nprint(w[::-1])`],
+["Read it as: the new item, then the loop, then an optional condition.",`n = [1, 2, 3, 4, 5]\nprint([x * 10 for x in n if x > 2])`],
+["Code in try runs first. If that error happens, Python jumps to except.",`try:\n    print(int("abc"))\nexcept ValueError:\n    print("Not a number")`],
+["self means the object itself. A method is a function inside a class.",`class Cat:\n    def __init__(self, name):\n        self.name = name\n    def hello(self):\n        return self.name + " says meow"\nprint(Cat("Tom").hello())`],
+["The key function says what to compare. Add reverse=True to flip the order.",`nums = [-5, 2, -1]\nprint(sorted(nums, key=abs, reverse=True))`]];
+let S={lang:navigator.language.slice(0,2),level:null,i:0,done:{},code:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem("py2")))}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem("py2",JSON.stringify(S))}catch(e){}};
+
+const U={
+en:"Learn Python|Cheat sheet|Change level|Close|Reset|Show solution|Run|Back|How much Python do you know?|We’ll start you in the right place. You can still open any skipped lesson.|I’m new to programming|I know variables, if statements and loops|I also know lists, functions and dictionaries|Search, e.g. list or loop|1. Explanation|2. Demo|3. Test|Press Run to see it work. Change the code and try again.|Your turn: |Press Run to see the output.|Passed ✓|See the demo|Take the test|Next lesson|Finish|(skipped)|Correct! You passed this lesson ✓|Not passed yet. Compare your output with the task and try again.|No commands match. Try a shorter word.|The Python engine didn’t load. Reload the page.",
+sk:"Uč sa Python|Ťahák|Zmeniť úroveň|Zavrieť|Obnoviť|Ukázať riešenie|Spustiť|Späť|Ako dobre poznáš Python?|Začneš na správnom mieste. Preskočené lekcie si môžeš kedykoľvek otvoriť.|S programovaním začínam|Poznám premenné, podmienky a cykly|Poznám aj zoznamy, funkcie a slovníky|Hľadaj, napr. zoznam alebo cyklus|1. Vysvetlenie|2. Ukážka|3. Test|Stlač Spustiť a sleduj výsledok. Potom kód uprav a skús znova.|Si na rade: |Stlač Spustiť a uvidíš výstup.|Splnené ✓|Pozrieť ukážku|Ísť na test|Ďalšia lekcia|Dokončiť|(preskočené)|Správne! Lekciu máš splnenú ✓|Ešte to nie je ono. Porovnaj výstup so zadaním a skús znova.|Nič sa nenašlo. Skús kratšie slovo.|Python sa nenačítal. Obnov stránku.",
+cs:"Uč se Python|Tahák|Změnit úroveň|Zavřít|Obnovit|Ukázat řešení|Spustit|Zpět|Jak dobře znáš Python?|Začneš na správném místě. Přeskočené lekce si můžeš kdykoli otevřít.|S programováním začínám|Znám proměnné, podmínky a cykly|Znám i seznamy, funkce a slovníky|Hledej, např. seznam nebo cyklus|1. Vysvětlení|2. Ukázka|3. Test|Stiskni Spustit a sleduj výsledek. Pak kód uprav a zkus to znovu.|Jsi na řadě: |Stiskni Spustit a uvidíš výstup.|Splněno ✓|Zobrazit ukázku|Jít na test|Další lekce|Dokončit|(přeskočeno)|Správně! Lekci máš splněnou ✓|Ještě to není ono. Porovnej výstup se zadáním a zkus to znovu.|Nic nenalezeno. Zkus kratší slovo.|Python se nenačetl. Obnov stránku."};
+const D={sk:{
+g:["Začiatočník","Základy","Pokročilý"],
+l:[["Výpis","print() zobrazí text. Text píš do úvodzoviek.","Vypíš presne: I love Python","Python vykonáva riadky zhora nadol. Každý print() začína nový riadok."],
+["Premenné","Premenná je názov pre hodnotu.","Pripočítaj k age jednotku a vypíš výsledok.","Hodnotu uložíš pomocou =. Nové uloženie prepíše starú. Čísla sa píšu bez úvodzoviek."],
+["Podmienky","if spustí blok, len ak podmienka platí. Blok odsaď.","Ak je score aspoň 50, vypíš Pass, inak Fail.","else určuje, čo sa stane inak. >= znamená „aspoň“ a == znamená „rovná sa“."],
+["Cykly","range(1, 4) dáva 1, 2, 3. Cyklus for prejde každé číslo.","Vypíš čísla 1 až 5, každé na nový riadok.","Koncové číslo v range() sa nezahŕňa. Odsadené riadky sa opakujú."],
+["Zoznamy","Zoznam uchováva položky v poradí. Počíta sa od 0 a append() pridá na koniec.","Pridaj \"fish\" a vypíš počet zvierat.","Hranatými zátvorkami vytvoríš zoznam aj čítaš jeho položky."],
+["Funkcie","def vytvorí funkciu. return vráti hodnotu.","Napíš double(n) a vypíš double(21).","Názvy v zátvorkách sú vstupy. Funkcia beží, až keď ju zavoláš."],
+["Slovníky","Slovník priraďuje kľúčom hodnoty.","Vypíš Benovo skóre.","Vytvára sa zloženými zátvorkami a číta hranatými s kľúčom."],
+["Reťazce","Reťazce majú metódy, napríklad upper(). Zápis [::-1] text otočí.","Vypíš word odzadu a veľkými písmenami.","Metódy reťazcov vracajú nový reťazec a pôvodný nemenia."],
+["Skrátené zoznamy","[x * 2 for x in nums] vytvorí nový zoznam v jednom riadku. Pomocou if filtruješ.","Vypíš druhé mocniny párnych čísel z nums.","Čítaj to ako: nová položka, potom cyklus a nakoniec podmienka."],
+["Chyby","try a except umožnia programu zotaviť sa z chyby.","Delenie nulou spôsobí chybu. Zachyť ju a vypíš Oops.","Najprv beží kód v try. Ak nastane daná chyba, Python skočí na except."],
+["Triedy","Trieda spája údaje a správanie. __init__ pripraví každý objekt.","Metóda bark() nech vráti Rex says woof. Vypíš to.","self je samotný objekt. Metóda je funkcia vnútri triedy."],
+["Triedenie","sorted() prijíma funkciu key, často lambda.","Vypíš slová od najkratšieho po najdlhšie.","Funkcia key určuje, čo sa porovnáva. reverse=True otočí poradie."]],
+cg:"Výstup a vstup|Typy|Matematika|Logika|Podmienky|Cykly|Reťazce|Zoznamy|Slovníky|Funkcie|Chyby|Triedy|Moduly",
+c:"Zobrazí x na obrazovke|Vloží premennú do textu|Vypýta text od používateľa (tu nefunguje)|Zmení x na celé alebo desatinné číslo|Zmení x na text|Povie typ x|Sčítanie, odčítanie, násobenie, delenie|Celočíselné delenie a zvyšok|Mocnina: 2 ** 3 je 8|Absolútna hodnota, zaokrúhlenie|Porovnanie dvoch hodnôt|Spojí alebo obráti podmienky|Spustí kód podľa podmienky|Opakuje pre každú položku|Opakuje, kým podmienka platí|Čísla od a po b, bez b|Ukončí cyklus alebo preskočí na ďalšie kolo|Počet znakov alebo položiek|Zmení veľkosť písmen|Odstráni medzery z oboch koncov|Rozdelí text na zoznam slov|Spojí zoznam reťazcov do jedného|Nahradí a za b|Prvá a posledná položka|Položky na pozíciách 1 a 2|Pridá x na koniec|Odstráni prvé x|Odoberie a vráti poslednú položku|Vráti zoradenú kópiu|Súčet, najväčšie, najmenšie|Vráti hodnotu pre kľúč|Vráti hodnotu, alebo 0, ak kľúč chýba|Dvojice kľúč a hodnota pre cyklus|Vytvorí funkciu|Vráti výsledok|Krátka funkcia bez mena|Spracuje chybu bez pádu programu|Vytvorí nový druh objektu|Pripraví nový objekt|Načíta ďalšie nástroje, napr. math.sqrt(9)"},
+cs:{
+g:["Začátečník","Základy","Pokročilý"],
+l:[["Výpis","print() zobrazí text. Text piš do uvozovek.","Vypiš přesně: I love Python","Python provádí řádky shora dolů. Každý print() začíná nový řádek."],
+["Proměnné","Proměnná je název pro hodnotu.","Přičti k age jedničku a vypiš výsledek.","Hodnotu uložíš pomocí =. Nové uložení přepíše starou. Čísla se píšou bez uvozovek."],
+["Podmínky","if spustí blok, jen když podmínka platí. Blok odsaď.","Je-li score aspoň 50, vypiš Pass, jinak Fail.","else určuje, co se stane jinak. >= znamená „aspoň“ a == znamená „rovná se“."],
+["Cykly","range(1, 4) dává 1, 2, 3. Cyklus for projde každé číslo.","Vypiš čísla 1 až 5, každé na nový řádek.","Koncové číslo v range() se nezahrnuje. Odsazené řádky se opakují."],
+["Seznamy","Seznam uchovává položky v pořadí. Počítá se od 0 a append() přidá na konec.","Přidej \"fish\" a vypiš počet zvířat.","Hranatými závorkami vytvoříš seznam i čteš jeho položky."],
+["Funkce","def vytvoří funkci. return vrátí hodnotu.","Napiš double(n) a vypiš double(21).","Názvy v závorkách jsou vstupy. Funkce běží, až když ji zavoláš."],
+["Slovníky","Slovník přiřazuje klíčům hodnoty.","Vypiš Benovo skóre.","Vytváří se složenými závorkami a čte hranatými s klíčem."],
+["Řetězce","Řetězce mají metody, například upper(). Zápis [::-1] text otočí.","Vypiš word pozpátku a velkými písmeny.","Metody řetězců vracejí nový řetězec a původní nemění."],
+["Zkrácené seznamy","[x * 2 for x in nums] vytvoří nový seznam na jednom řádku. Pomocí if filtruješ.","Vypiš druhé mocniny sudých čísel z nums.","Čti to jako: nová položka, potom cyklus a nakonec podmínka."],
+["Chyby","try a except umožní programu zotavit se z chyby.","Dělení nulou způsobí chybu. Zachyť ji a vypiš Oops.","Nejprve běží kód v try. Nastane-li daná chyba, Python skočí na except."],
+["Třídy","Třída spojuje data a chování. __init__ připraví každý objekt.","Metoda bark() ať vrátí Rex says woof. Vypiš to.","self je samotný objekt. Metoda je funkce uvnitř třídy."],
+["Řazení","sorted() přijímá funkci key, často lambda.","Vypiš slova od nejkratšího po nejdelší.","Funkce key určuje, co se porovnává. reverse=True otočí pořadí."]],
+cg:"Výstup a vstup|Typy|Matematika|Logika|Podmínky|Cykly|Řetězce|Seznamy|Slovníky|Funkce|Chyby|Třídy|Moduly",
+c:"Zobrazí x na obrazovce|Vloží proměnnou do textu|Zeptá se uživatele na text (zde nefunguje)|Změní x na celé nebo desetinné číslo|Změní x na text|Řekne typ x|Sčítání, odčítání, násobení, dělení|Celočíselné dělení a zbytek|Mocnina: 2 ** 3 je 8|Absolutní hodnota, zaokrouhlení|Porovnání dvou hodnot|Spojí nebo obrátí podmínky|Spustí kód podle podmínky|Opakuje pro každou položku|Opakuje, dokud podmínka platí|Čísla od a po b, bez b|Ukončí cyklus nebo přeskočí na další kolo|Počet znaků nebo položek|Změní velikost písmen|Odstraní mezery z obou konců|Rozdělí text na seznam slov|Spojí seznam řetězců do jednoho|Nahradí a za b|První a poslední položka|Položky na pozicích 1 a 2|Přidá x na konec|Odstraní první x|Odebere a vrátí poslední položku|Vrátí seřazenou kopii|Součet, největší, nejmenší|Vrátí hodnotu pro klíč|Vrátí hodnotu, nebo 0, když klíč chybí|Dvojice klíč a hodnota pro cyklus|Vytvoří funkci|Vrátí výsledek|Krátká funkce beze jména|Zpracuje chybu bez pádu programu|Vytvoří nový druh objektu|Připraví nový objekt|Načte další nástroje, např. math.sqrt(9)"}};
+const u=n=>(U[S.lang]||U.en).split("|")[n];
+function labels(){
+  document.documentElement.lang=$("lang").value=S.lang;document.title=u(0);
+  const set=(q,n)=>document.querySelector(q).textContent=u(n);
+  [["header h1",0],["#sheetbtn",1],["#change",2],["#close",3],["#help",1],["#reset",4],["#hint",5],["#run",6],["#back",7],["#levels h2",8],["#levels p",9],["#sheet h2",1],["#sheet form button",3]].forEach(a=>set(...a));
+  document.querySelectorAll("#levels button").forEach((b,k)=>b.textContent=u(10+k));
+  $("find").placeholder=u(13);
+}
+let step=0;
+function show(){
+  labels();
+  const pick=S.level===null;$("levels").hidden=!pick;$("app").hidden=pick;
+  const n=Object.keys(S.done).length;$("bar").value=n;$("stats").textContent=n*100+" XP";
+  if(pick)return;
+  const start=L[S.i][3],demo=X[S.i][1],tr=D[S.lang],[title,text,task,more]=tr?tr.l[S.i]:[...L[S.i].slice(0,3),X[S.i][0]];
+  $("title").textContent=title;$("text").textContent=text;$("more").textContent=more;
+  $("steps").replaceChildren(...[u(14),u(15),u(16)].map((t,k)=>{const e=document.createElement("span");e.textContent=t;if(k===step)e.setAttribute("aria-current","step");return e}));
+  $("explain").hidden=step!==0;$("term").hidden=step===0;$("hint").hidden=true;
+  $("intro").textContent=["",u(17),u(18)+task][step];
+  $("code").value=step===1?demo:S.code[S.i]??start;$("out").textContent=u(19);
+  $("msg").textContent=step===2&&S.done[S.i]?u(20):"";$("msg").style.color="var(--good)";
+  $("back").hidden=step===0;
+  $("next").textContent=u(step===0?21:step===1?22:S.i<L.length-1?23:24);
+  $("nav").replaceChildren(...L.flatMap((l,k)=>{
+    const b=document.createElement("button");
+    b.textContent=(S.done[k]?"✓ ":"")+(tr?tr.l[k][0]:l[0])+(k<S.level*4&&!S.done[k]?" "+u(25):"");
+    b.onclick=()=>{S.i=k;step=0;save();show();$("lesson").showModal()};
+    if(k%4)return[b];
+    const h=document.createElement("small");h.textContent=(tr?tr.g:G)[k/4];return[h,b];
+  }));
+}
+$("lang").onchange=()=>{S.lang=$("lang").value;save();show()};
+["I’m new to programming","I know variables, if statements and loops","I also know lists, functions and dictionaries"].forEach((t,k)=>{
+  const b=document.createElement("button");b.textContent=t;b.onclick=()=>{S.level=k;S.i=k*4;save();show()};$("levels").append(b);
+});
+function run(){
+  const out=$("out"),i=S.i;out.textContent="";$("msg").textContent="";
+  if(!window.Sk){out.textContent=u(29);return}
+  let text="";
+  Sk.configure({output:s=>{text+=s;out.textContent=text},read:f=>{if(!Sk.builtinFiles.files[f])throw"File not found: "+f;return Sk.builtinFiles.files[f]},__future__:Sk.python3,inputfun:()=>{throw new Sk.builtin.RuntimeError("input() isn’t supported in this terminal")}});
+  Sk.execLimit=3000;
+  Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<stdin>",false,$("code").value,true)).then(()=>{
+    if(i!==S.i||step!==2)return;
+    if(text.trim()===L[i][5]){S.done[i]=1;save();show();out.textContent=text;$("msg").textContent=u(26)}
+    else{$("msg").style.color="var(--soft)";$("hint").hidden=false;$("msg").textContent=u(27)}
+  }).catch(e=>{out.textContent=text+String(e)});
+}
+const R=`Output and input|print(x)|Shows x on the screen
+Output and input|f"Hi {name}"|Puts a variable inside text
+Output and input|input("Name? ")|Asks the user for text (not supported in this terminal)
+Types|int(x), float(x)|Turns x into a whole or decimal number
+Types|str(x)|Turns x into text
+Types|type(x)|Tells you the type of x
+Math|+ - * /|Add, subtract, multiply, divide
+Math|// %|Whole-number division and remainder
+Math|**|Power: 2 ** 3 is 8
+Math|abs(x), round(x)|Distance from zero, nearest whole number
+Logic|== != < > <= >=|Compare two values
+Logic|and, or, not|Combine or flip conditions
+Conditions|if / elif / else|Run code depending on a condition
+Loops|for x in items:|Repeats once for each item
+Loops|while condition:|Repeats while the condition is true
+Loops|range(a, b)|Numbers from a up to, not including, b
+Loops|break, continue|Stop the loop, or skip to the next round
+Strings|len(s)|Number of characters or items
+Strings|s.upper(), s.lower()|Changes letter case
+Strings|s.strip()|Removes spaces from both ends
+Strings|s.split()|Cuts text into a list of words
+Strings|", ".join(items)|Joins a list of strings into one
+Strings|s.replace(a, b)|Swaps a for b
+Lists|items[0], items[-1]|First and last item
+Lists|items[1:3]|Items at positions 1 and 2
+Lists|items.append(x)|Adds x to the end
+Lists|items.remove(x)|Removes the first x
+Lists|items.pop()|Removes and returns the last item
+Lists|sorted(items)|Returns a sorted copy
+Lists|sum(items), max(items), min(items)|Total, largest, smallest
+Dictionaries|d[key]|Gets the value for a key
+Dictionaries|d.get(key, 0)|Gets the value, or 0 if the key is missing
+Dictionaries|d.items()|Key and value pairs to loop over
+Functions|def name(x):|Creates a function
+Functions|return value|Sends a result back
+Functions|lambda x: x * 2|A short unnamed function
+Errors|try / except|Handles an error without crashing
+Classes|class Dog:|Creates a new kind of object
+Classes|__init__(self)|Sets up a new object
+Modules|import math|Loads extra tools, such as math.sqrt(9)`.split("\n").map(r=>r.split("|"));
+function sheet(){
+  const q=$("find").value.toLowerCase(),el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+  const tr=D[S.lang],groups=[...new Set(R.map(r=>r[0]))];
+  const rows=tr?R.map((r,k)=>[tr.cg.split("|")[groups.indexOf(r[0])],r[1],tr.c.split("|")[k]]):R;
+  const found=rows.filter(r=>r.join(" ").toLowerCase().includes(q));let group;
+  $("cmds").replaceChildren(...found.flatMap(([g,c,d])=>{
+    const p=el("p"," "+d),k=el("code",c);k.style.cssText="font-family:'IBM Plex Mono',monospace;color:var(--acc);margin-right:.5rem";p.prepend(k);
+    if(g===group)return[p];group=g;return[el("h3",g),p];
+  }));
+  if(!found.length)$("cmds").textContent=u(28);
+}
+$("find").oninput=sheet;
+$("sheetbtn").onclick=()=>{sheet();$("sheet").showModal()};
+$("run").onclick=run;
+$("code").oninput=()=>{if(step===2){S.code[S.i]=$("code").value;save()}};
+$("code").onkeydown=e=>{
+  if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}
+  else if(e.key==="Tab"&&!e.shiftKey){e.preventDefault();e.target.setRangeText("    ",e.target.selectionStart,e.target.selectionEnd,"end");e.target.oninput()}
+};
+$("reset").onclick=()=>{if(step===2)delete S.code[S.i];save();show()};
+$("hint").onclick=()=>{$("code").value=L[S.i][4];$("code").oninput()};
+$("next").onclick=()=>{
+  if(step<2)step++;else if(S.i<L.length-1){S.i++;step=0}else{$("lesson").close();return}
+  save();show();
+};
+$("back").onclick=()=>{step--;show()};
+$("close").onclick=()=>$("lesson").close();
+$("help").onclick=()=>$("sheetbtn").click();
+$("change").onclick=()=>{S.level=null;save();show()};
+if(!U[S.lang])S.lang="en";
+show();
+</script>
+</body>
+</html>
