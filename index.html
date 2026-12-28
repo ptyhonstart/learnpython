@@ -84,12 +84,25 @@ nav button:not(:disabled):hover{background:#232736}
 .steps span{border-top-width:3px}
 .steps [aria-current],#levels button{border-color:var(--acc)}
 header h1,progress{accent-color:var(--acc)}
+textarea{font-size:16px}
+header>div{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+@media(max-width:46rem){header{position:static;padding:.7rem}header button,header select{font-size:.85rem;padding:.35rem .55rem}#lesson{width:100vw;max-width:100vw;padding:.8rem}h2{font-size:1.5rem}}
+#stats{display:inline-flex;align-items:center;gap:.6rem;padding:.25rem .8rem .25rem .25rem;border-radius:99px}
+.orb{width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--card) 55%,#0000 57%),conic-gradient(#ffc94d var(--p),var(--line) 0)}
+#profile progress{width:100%}
+#badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr));gap:.6rem;margin-top:1rem}
+.badge{text-align:center;padding:.8rem .4rem;border:1px solid var(--line);border-radius:14px;color:var(--soft);font-size:.85rem}
+.badge b{display:block;font-size:1.8rem}
+.badge.on{border-color:#ffc94d;color:var(--ink);background:#ffc94d1f}
+.pop{position:fixed;top:40%;left:50%;translate:-50% 0;font:800 2.5rem Manrope,sans-serif;color:#ffc94d;pointer-events:none;animation:pop 1.5s ease-out forwards}
+@keyframes pop{from{opacity:0;transform:translateY(2rem) scale(.6)}25%{opacity:1;transform:scale(1.15)}to{opacity:0;transform:translateY(-4rem)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
 </style>
 </head>
 <body>
 <header>
 <h1>Learn Python</h1>
-<div><span id="stats"></span> <progress id="bar" max="41" value="0" aria-label="Lessons solved"></progress> <select id="lang" aria-label="Language / Jazyk"><option value="en">English</option><option value="sk">Slovenčina</option><option value="cs">Čeština</option><option value="de">Deutsch</option><option value="hu">Magyar</option><option value="es">Español</option><option value="fr">Français</option></select> <button id="sheetbtn">Cheat sheet</button> <button id="mute"></button> <button id="certbtn" hidden></button> <button id="change">Change level</button></div>
+<div><button id="stats"></button> <progress id="bar" max="41" value="0" aria-label="Lessons solved"></progress> <select id="lang" aria-label="Language / Jazyk"><option value="en">English</option><option value="sk">Slovenčina</option><option value="cs">Čeština</option><option value="de">Deutsch</option><option value="hu">Magyar</option><option value="es">Español</option><option value="fr">Français</option></select> <button id="sheetbtn">Cheat sheet</button> <button id="playbtn"></button> <button id="quizbtn"></button> <button id="backbtn"></button> <button id="mute"></button> <button id="logout"></button> <button id="certbtn" hidden></button> <button id="change">Change level</button></div>
 </header>
 <dialog id="sheet" aria-label="Python cheat sheet" style="width:min(44rem,94vw);max-height:85vh;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px">
 <form method="dialog" style="display:flex;justify-content:space-between;gap:1rem"><h2>Cheat sheet</h2><button>Close</button></form>
@@ -99,6 +112,23 @@ header h1,progress{accent-color:var(--acc)}
 <dialog id="cert" style="width:min(36rem,94vw);background:var(--card);color:var(--ink);border:6px double #ffd84d;text-align:center;padding:2rem">
 <h2 id="ctitle"></h2><input id="who" maxlength="40" style="font:inherit;font-size:1.6rem;text-align:center;width:100%;margin:1rem 0;background:transparent;color:inherit;border:0;border-bottom:2px solid var(--line)">
 <p id="cbody"></p><p id="cnote"></p><form method="dialog"><button>✕</button></form></dialog>
+<dialog id="play" style="width:min(48rem,96vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:22px">
+<div class="top"><h2 id="ptitle"></h2><button id="pclose">✕</button></div>
+<div class="term"><div class="bar"><span>playground.py</span><button id="prun" class="primary"></button></div>
+<textarea id="pcode" spellcheck="false" aria-label="Python code"></textarea><pre id="pout" aria-live="polite"></pre></div>
+</dialog>
+<dialog id="quiz" style="width:min(40rem,96vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:22px"><form method="dialog" style="text-align:right"><button>✕</button></form><h2 id="qtitle"></h2><pre id="qcode" class="term" style="white-space:pre-wrap"></pre><div id="qopts" style="display:grid;gap:.5rem"></div><p id="qmsg" role="status" style="white-space:pre-wrap"></p><button id="qnext"></button></dialog>
+<dialog id="backup" style="width:min(40rem,96vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:22px"><form method="dialog" style="text-align:right"><button>✕</button></form><p id="bhelp"></p><textarea id="btext" aria-labelledby="bhelp" style="border:1px solid var(--line)"></textarea><p id="bmsg" role="status"></p><button id="bload"></button></dialog>
+<dialog id="profile" aria-labelledby="ptop" style="width:min(36rem,96vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:22px"><form method="dialog" style="text-align:right"><button>✕</button></form>
+<h2 id="ptop"></h2><p id="prank"></p><progress id="lbar" max="300" aria-labelledby="lnext"></progress><p id="lnext"></p>
+<p id="dtext"></p><progress id="dbar" max="150" aria-labelledby="dtext"></progress><div id="badges"></div></dialog>
+<dialog id="auth" aria-labelledby="atitle" style="width:min(24rem,94vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:1.5rem">
+<h2 id="atitle"></h2><p id="anote"></p>
+<p><label><span id="ln"></span><input id="an" maxlength="20" autocomplete="off" style="display:block;width:100%;font:inherit;padding:.5rem"></label></p>
+<p><label><span id="lp"></span><input id="ap" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="display:block;width:100%;font:inherit;padding:.5rem"></label></p>
+<p id="amsg" role="alert"></p>
+<div style="display:flex;flex-wrap:wrap;gap:.5rem"><button id="alogin" class="primary"></button><button id="anew"></button><button id="aguest"></button></div>
+</dialog>
 <section id="levels" hidden>
 <h2>How much Python do you know?</h2>
 <p>We’ll start you in the right place. You can still open any skipped lesson.</p>
@@ -154,7 +184,8 @@ const X=[
 let S={lang:navigator.language.slice(0,2),level:null,i:0,done:{},code:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem("py2")))}catch(e){}
 const $=id=>document.getElementById(id);
-const save=()=>{try{localStorage.setItem("py2",JSON.stringify(S))}catch(e){}};
+let KEY="py2";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 const U={
 en:"Learn Python|Cheat sheet|Change level|Close|Reset|Show solution|Run|Back|How much Python do you know?|We’ll start you in the right place. You can still open any skipped lesson.|I’m new to programming|I know variables, if statements and loops|I also know lists, functions and dictionaries|Search, e.g. list or loop|1. Explanation|2. Demo|3. Test|Press Run to see it work. Change the code and try again.|Your turn: |Press Run to see the output.|Passed ✓|See the demo|Take the test|Next lesson|Finish|(skipped)|Correct! You passed this lesson ✓|Not passed yet. Compare your output with the task and try again.|No commands match. Try a shorter word.|The Python engine didn’t load. Reload the page.",
@@ -342,7 +373,7 @@ let step=0;
 function show(){
   labels();
   const pick=S.level===null;$("levels").hidden=!pick;$("app").hidden=pick;
-  const n=Object.keys(S.done).length;$("bar").value=n;$("stats").textContent=n*100+" XP";
+  const n=Object.keys(S.done).length;$("bar").value=n;hud();$("playbtn").textContent="🧪 "+words()[0];$("quizbtn").textContent="🔁 "+v(0);$("backbtn").textContent="💾 "+v(6);authLabels();
   if(pick)return;
   const start=cur(S.i)[0],key=S.i+"-"+part(S.i),demo=X[S.i][1],tr=D[S.lang],[title,text,task,more]=tr?tr.l[S.i]:[...L[S.i].slice(0,3),X[S.i][0]];
   $("title").textContent=title;$("text").textContent=text;$("more").textContent=more;
@@ -375,14 +406,16 @@ function run(){
   Sk.execLimit=3000;
   Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<stdin>",false,$("code").value,true)).then(()=>{
     if(i!==S.i||step!==2)return;
-    if(text.trim()===cur(i)[2]){
+    const miss=text.trim()===cur(i)[2]?missing(i):"";
+    if(miss){$("msg").style.color="var(--soft)";$("msg").textContent=v(10)+" "+miss;beep(220,165)}
+    else if(text.trim()===cur(i)[2]){
       fails=0;const first=!!T[i]&&!part(i)&&!S.done[i];
-      if(first){S.part=S.part||{};S.part[i]=1}else S.done[i]=1;
-      save();show();out.textContent=text;$("msg").textContent=u(first?32:26);
+      const was=S.done[i];if(first){S.part=S.part||{};S.part[i]=1}else S.done[i]=1;
+      practise();const note=award(i,first,was);save();show();out.textContent=text;$("msg").textContent=u(first?32:26)+note;
       if(Object.keys(S.done).length===41)beep(523,659,784,1047,784,1047);else beep(660,880,1100);
       if(!first)setTimeout(()=>{if(S.i===i&&step===2)$("lesson").close()},1800);
     }else{fails++;beep(220,165);$("hint").hidden=fails<2;$("clue").hidden=false;$("msg").style.color="var(--soft)";$("msg").textContent=u(27)}
-  }).catch(e=>{out.textContent=text+String(e);if(step===2){fails++;beep(220,165);$("clue").hidden=false;$("hint").hidden=fails<2}});
+  }).catch(e=>{out.textContent=text+explain(e);if(step===2){fails++;beep(220,165);$("clue").hidden=false;$("hint").hidden=fails<2}});
 }
 const R=`Output and input|print(x)|Shows x on the screen
 Output and input|f"Hi {name}"|Puts a variable inside text
@@ -458,8 +491,129 @@ $("back").onclick=()=>{step--;show()};
 $("close").onclick=()=>$("lesson").close();
 $("help").onclick=()=>$("sheetbtn").click();
 $("change").onclick=()=>{S.level=null;save();show()};
+function words(){return({en:["Playground","day streak"],sk:["Ihrisko","dní v rade"],cs:["Hřiště","dní v řadě"],de:["Spielwiese","Tage in Folge"],hu:["Játszótér","napos sorozat"],es:["Zona libre","días seguidos"],fr:["Bac à sable","jours d’affilée"]})[S.lang]||["Playground","day streak"]}
+function day(back){const d=new Date();d.setDate(d.getDate()-back);return d.toLocaleDateString("en-CA")}
+function streak(){return S.last===day(0)||S.last===day(1)?S.streak||0:0}
+function practise(){if(S.last!==day(0)){S.streak=streak()+1;S.last=day(0)}S.best=Math.max(S.best||0,streak())}
+$("playbtn").onclick=()=>{$("ptitle").textContent=words()[0];$("prun").textContent=u(6);$("pcode").value=S.play??'print("Hello!")';$("pout").textContent=u(19);$("play").showModal()};
+$("pclose").onclick=()=>$("play").close();
+$("pcode").oninput=()=>{S.play=$("pcode").value;save()};
+function prun(){
+  const out=$("pout");let text="";out.textContent="";
+  if(!window.Sk){out.textContent=u(29);return}
+  Sk.configure({output:s=>{text+=s;out.textContent=text},read:f=>{if(!Sk.builtinFiles.files[f])throw"File not found: "+f;return Sk.builtinFiles.files[f]},__future__:Sk.python3,inputfun:()=>{throw new Sk.builtin.RuntimeError("input() isn’t supported in this terminal")}});
+  Sk.execLimit=3000;
+  Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<stdin>",false,$("pcode").value,true)).catch(e=>{out.textContent=text+explain(e)});
+}
+$("prun").onclick=prun;
+$("pcode").onkeydown=e=>{
+  if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();prun()}
+  else if(e.key==="Tab"&&!e.shiftKey){e.preventDefault();e.target.setRangeText("    ",e.target.selectionStart,e.target.selectionEnd,"end");e.target.oninput()}
+};
+const V={"en": "Review|What does this print?|Correct!|Not quite. The answer is:|Next question|Pass a lesson first.|Backup|Copy this text to save your progress. To restore, paste it here and press Load.|Load|That isn’t a valid backup.|Right output! Now use this too:|Check brackets, quotes and the colon (:).|A name is unknown. Check spelling and whether you created it.|You mixed types that don’t work together, such as text and numbers.|That list position doesn’t exist.|That key isn’t in the dictionary.|This object has no method with that name.|The program ran too long. Does your loop ever end?|Check the spaces at the start of the lines.", "sk": "Opakovanie|Čo vypíše tento kód?|Správne!|Nie celkom. Správna odpoveď:|Ďalšia otázka|Najprv dokonči lekciu.|Záloha|Skopíruj tento text a uložíš si postup. Na obnovenie ho sem vlož a stlač Načítať.|Načítať|Toto nie je platná záloha.|Výstup sedí! Použi ešte:|Skontroluj zátvorky, úvodzovky a dvojbodku (:).|Neznámy názov. Skontroluj preklepy a či si ho vytvoril.|Miešaš typy, ktoré spolu nefungujú, napr. text a čísla.|Taká pozícia v zozname neexistuje.|Taký kľúč v slovníku nie je.|Tento objekt takú metódu nemá.|Program bežal príliš dlho. Skončí tvoj cyklus?|Skontroluj medzery na začiatku riadkov.", "cs": "Opakování|Co vypíše tento kód?|Správně!|Ne úplně. Správná odpověď:|Další otázka|Nejprve dokonči lekci.|Záloha|Zkopíruj tento text a uložíš si postup. Pro obnovení ho sem vlož a stiskni Načíst.|Načíst|Toto není platná záloha.|Výstup sedí! Použij ještě:|Zkontroluj závorky, uvozovky a dvojtečku (:).|Neznámý název. Zkontroluj překlepy a zda jsi ho vytvořil.|Mícháš typy, které spolu nefungují, např. text a čísla.|Taková pozice v seznamu neexistuje.|Takový klíč ve slovníku není.|Tento objekt takovou metodu nemá.|Program běžel příliš dlouho. Skončí tvůj cyklus?|Zkontroluj mezery na začátku řádků.", "de": "Wiederholung|Was gibt dieser Code aus?|Richtig!|Nicht ganz. Die Antwort ist:|Nächste Frage|Schließe zuerst eine Lektion ab.|Sicherung|Kopiere diesen Text, um den Fortschritt zu sichern. Zum Wiederherstellen hier einfügen und Laden drücken.|Laden|Das ist keine gültige Sicherung.|Ausgabe stimmt! Nutze auch:|Prüfe Klammern, Anführungszeichen und den Doppelpunkt (:).|Unbekannter Name. Prüfe die Schreibweise.|Diese Typen passen nicht zusammen, z. B. Text und Zahlen.|Diese Position gibt es in der Liste nicht.|Diesen Schlüssel gibt es nicht.|Dieses Objekt hat keine solche Methode.|Das Programm lief zu lange. Endet deine Schleife?|Prüfe die Einrückung der Zeilen.", "hu": "Ismétlés|Mit ír ki ez a kód?|Helyes!|Nem egészen. A válasz:|Következő kérdés|Előbb teljesíts egy leckét.|Mentés|Másold ki ezt a szöveget a haladás mentéséhez. Visszaállításhoz illeszd be, és nyomd meg a Betöltés gombot.|Betöltés|Ez nem érvényes mentés.|Jó a kimenet! Használd ezt is:|Ellenőrizd a zárójeleket, idézőjeleket és a kettőspontot (:).|Ismeretlen név. Ellenőrizd a helyesírást.|Össze nem illő típusok, pl. szöveg és szám.|Nincs ilyen pozíció a listában.|Nincs ilyen kulcs a szótárban.|Ennek az objektumnak nincs ilyen metódusa.|Túl sokáig futott. Véget ér a ciklus?|Ellenőrizd a sorok eleji behúzást.", "es": "Repaso|¿Qué imprime este código?|¡Correcto!|No del todo. La respuesta es:|Otra pregunta|Primero supera una lección.|Copia|Copia este texto para guardar tu progreso. Para restaurarlo, pégalo aquí y pulsa Cargar.|Cargar|No es una copia válida.|¡Salida correcta! Usa también:|Revisa paréntesis, comillas y los dos puntos (:).|Nombre desconocido. Revisa la ortografía.|Mezclas tipos incompatibles, como texto y números.|Esa posición no existe en la lista.|Esa clave no está en el diccionario.|Este objeto no tiene ese método.|El programa tardó demasiado. ¿Termina tu bucle?|Revisa la sangría de las líneas.", "fr": "Révision|Qu’affiche ce code ?|Bravo !|Pas tout à fait. La réponse est :|Question suivante|Réussis d’abord une leçon.|Sauvegarde|Copie ce texte pour garder ta progression. Pour la restaurer, colle-le ici et clique sur Charger.|Charger|Sauvegarde non valide.|Bon résultat ! Utilise aussi :|Vérifie les parenthèses, les guillemets et les deux-points (:).|Nom inconnu. Vérifie l’orthographe.|Types incompatibles, par exemple texte et nombres.|Cette position n’existe pas dans la liste.|Cette clé n’est pas dans le dictionnaire.|Cet objet n’a pas cette méthode.|Le programme a tourné trop longtemps. Ta boucle finit-elle ?|Vérifie l’indentation des lignes."};
+const v=n=>(V[S.lang]||V.en).split("|")[n];
+// commands each task must use: [first task, second task], keyed by English title
+const REQ={"Printing":["print","*"],"Variables":["age +","coins +"],"If statements":["if else","if %"],"Loops":["for","for"],"Lists":["append","max"],"Functions":["def return","def return"],"Dictionaries":["scores","ages len"],"Strings":["upper","count"],"Comprehensions":["for if","for upper"],"Errors":["try except","try except"],"Classes":["class def return","__init__"],"Sorting":["sorted","sorted"],"While loops":["while"],"Tuples":["point"],"Sets":["set"],"FizzBuzz":["for if %"],"Shopping cart":["for cart"],"Word counter":["split"],"Palindromes":["words"],"Prime numbers":["for if %"],"Bank account":["class raise except"],"Grade report":["for sum len"],"Own sorting":["for if"],"Final project":["def for if"]};
+["pass","break","continue","del","import","raise","assert","global","with","yield"].forEach(k=>REQ[k]=[k]);
+function missing(i){
+  const need=(REQ[L[i][0]]||[])[part(i)];if(!need)return "";
+  const c=$("code").value.replace(/("|')(?:\\.|(?!\1)[^\\\n])*\1|#.*/g,m=>m[0]==="#"?"":'""');
+  return need.split(" ").filter(w=>/^\w+$/.test(w)?!new RegExp("\\b"+w+"\\b").test(c):!c.includes(w)).join(", ");
+}
+function explain(e){
+  const t=String(e),k=["SyntaxError","NameError","TypeError","IndexError","KeyError","AttributeError","TimeLimitError","IndentationError"].findIndex(n=>t.startsWith(n));
+  return (k<0?"":"💡 "+v(11+k)+"\n\n")+t;
+}
+function quiz(){
+  const pool=L.map((l,i)=>i).filter(i=>S.done[i]&&L[i][5].length<30&&L[i][0]!=="import");
+  $("qnext").textContent=v(4);$("qnext").hidden=!pool.length;$("qmsg").textContent="";$("qopts").replaceChildren();
+  $("qtitle").textContent=pool.length?v(1):v(5);$("qcode").hidden=!pool.length;
+  if(!pool.length)return;
+  const mix=a=>a.sort(()=>Math.random()-.5),i=mix(pool)[0],right=L[i][5];
+  $("qcode").textContent=L[i][4];
+  const others=mix([...new Set(L.map(l=>l[5]).filter(o=>o!==right&&o.length<30))]).slice(0,2);
+  mix([right,...others]).forEach(o=>{const b=document.createElement("button");b.textContent=o;b.style.cssText="white-space:pre-wrap;text-align:left";b.onclick=()=>{const ok=o===right;$("qmsg").textContent=ok?v(2):v(3)+"\n"+right;beep(...(ok?[660,880]:[220,165]))};$("qopts").append(b)});
+}
+$("quizbtn").onclick=()=>{quiz();$("quiz").showModal()};
+$("qnext").onclick=quiz;
+$("backbtn").onclick=()=>{$("bhelp").textContent=v(7);$("bload").textContent=v(8);$("btext").value=JSON.stringify(S);$("bmsg").textContent="";$("backup").showModal()};
+$("bload").onclick=()=>{
+  try{const d=JSON.parse($("btext").value);if(!d||typeof d.done!=="object"||!d.done||d.v!==5)throw 0;S=d;if(!U[S.lang])S.lang="en";save();$("backup").close();show()}
+  catch(e){$("bmsg").textContent=v(9)}
+};
+for(const id of ["code","pcode"]){$(id).setAttribute("autocapitalize","off");$(id).setAttribute("autocorrect","off")}
+const GM={"en": "Your progress|Level|Daily goal|XP to the next level|no-hint bonus|Level up!|Hatchling|Explorer|Coder|Builder|Expert|Python Master|First lesson|10 lessons|3-day streak|7-day streak|5 without hints|First project|Course complete", "sk": "Tvoj postup|Úroveň|Denný cieľ|XP do ďalšej úrovne|bonus bez nápovedy|Nová úroveň!|Nováčik|Prieskumník|Kóder|Staviteľ|Expert|Majster Pythonu|Prvá lekcia|10 lekcií|3 dni v rade|7 dní v rade|5 bez nápovedy|Prvý projekt|Kurz dokončený", "cs": "Tvůj postup|Úroveň|Denní cíl|XP do další úrovně|bonus bez nápovědy|Nová úroveň!|Nováček|Průzkumník|Kodér|Stavitel|Expert|Mistr Pythonu|První lekce|10 lekcí|3 dny v řadě|7 dní v řadě|5 bez nápovědy|První projekt|Kurz dokončen", "de": "Dein Fortschritt|Stufe|Tagesziel|XP bis zur nächsten Stufe|Bonus ohne Tipp|Stufe geschafft!|Neuling|Entdecker|Coder|Baumeister|Experte|Python-Meister|Erste Lektion|10 Lektionen|3 Tage in Folge|7 Tage in Folge|5 ohne Tipps|Erstes Projekt|Kurs beendet", "hu": "Haladásod|Szint|Napi cél|XP a következő szintig|bónusz tipp nélkül|Szintlépés!|Kezdő|Felfedező|Kódoló|Építő|Szakértő|Python-mester|Első lecke|10 lecke|3 napos sorozat|7 napos sorozat|5 tipp nélkül|Első projekt|Kurzus kész", "es": "Tu progreso|Nivel|Meta diaria|XP para el siguiente nivel|bono sin pistas|¡Subes de nivel!|Novato|Explorador|Programador|Constructor|Experto|Maestro Python|Primera lección|10 lecciones|3 días seguidos|7 días seguidos|5 sin pistas|Primer proyecto|Curso completo", "fr": "Ta progression|Niveau|Objectif du jour|XP avant le niveau suivant|bonus sans indice|Niveau supérieur !|Débutant|Explorateur|Codeur|Bâtisseur|Expert|Maître Python|Première leçon|10 leçons|3 jours d’affilée|7 jours d’affilée|5 sans indice|Premier projet|Cours terminé"};
+const g=n=>(GM[S.lang]||GM.en).split("|")[n];
+const lvl=()=>Math.floor((S.xp||0)/300)+1,rank=()=>g(6+Math.min(5,Math.floor((lvl()-1)/4)));
+const todayXP=()=>S.today&&S.today.d===day(0)?S.today.xp:0;
+function hud(){
+  if(S.xp==null)S.xp=Object.keys(S.done).length*100;
+  $("stats").innerHTML="";
+  const c=document.createElement("b"),t=document.createElement("span");
+  c.className="orb";c.textContent=lvl();c.style.setProperty("--p",(S.xp%300)/3+"%");
+  t.textContent=S.xp+" XP · 🔥 "+streak();$("stats").append(c,t);$("stats").title=g(0);
+}
+function award(i,first,was){
+  const key=i+"-"+(first||!T[i]?0:1);S.got=S.got||{};
+  if(was||S.got[key])return "";
+  S.got[key]=1;const before=lvl(),clean=!(S.helped||{})[key];
+  let n=(first?50:T[i]?50:100)+(clean?25:0);
+  if(clean)S.clean=(S.clean||0)+1;
+  S.xp=(S.xp||0)+n;S.today={d:day(0),xp:todayXP()+n};
+  const pop=document.createElement("div");pop.className="pop";pop.textContent="+"+n+" XP";$("lesson").append(pop);setTimeout(()=>pop.remove(),1600);
+  return "  +"+n+" XP"+(clean?" ("+g(4)+")":"")+(lvl()>before?"  🎉 "+g(5)+" "+lvl():"");
+}
+$("stats").onclick=()=>{
+  const d=Object.keys(S.done).map(Number),n=d.length,daily=todayXP();
+  $("ptop").textContent=g(0);$("prank").textContent=g(1)+" "+lvl()+" · "+rank();
+  $("lbar").value=S.xp%300;$("lnext").textContent=(300-S.xp%300)+" "+g(3);
+  $("dbar").value=Math.min(daily,150);$("dtext").textContent=g(2)+": "+daily+" / 150 XP"+(daily>=150?" ✓":"");
+  const have=[n>=1,n>=10,(S.best||0)>=3,(S.best||0)>=7,(S.clean||0)>=5,d.some(i=>L[i][2].includes("Score")||[4,9,14,19,30,39].includes(i)),n>=41];
+  $("badges").replaceChildren(...["🐣","📚","🔥","⚡","🧠","🛠️","🏆"].map((icon,k)=>{const e=document.createElement("div"),b=document.createElement("b");e.className=have[k]?"badge on":"badge";b.textContent=have[k]?icon:"🔒";e.append(b,g(12+k));return e}));
+  $("profile").showModal();
+};
+for(const id of ["clue","hint"]){const old=$(id).onclick;$(id).onclick=e=>{S.helped=S.helped||{};S.helped[S.i+"-"+part(S.i)]=1;save();old(e)}}
+const AU={
+en:"Log in|Name|PIN (4 digits)|Log in|Create account|Guest|Log out|Wrong name or PIN.|That name is taken.|Use a name of 2–20 letters or numbers and a 4-digit PIN.|Accounts stay in this browser only. A forgotten PIN can’t be recovered. Don’t use a PIN from a bank card or phone.",
+sk:"Prihlásenie|Meno|PIN (4 číslice)|Prihlásiť|Vytvoriť účet|Hosť|Odhlásiť|Nesprávne meno alebo PIN.|Toto meno je obsadené.|Zadaj meno s 2–20 písmenami alebo číslami a 4-miestny PIN.|Účty ostávajú len v tomto prehliadači. Zabudnutý PIN sa nedá obnoviť. Nepoužívaj PIN od karty či telefónu.",
+cs:"Přihlášení|Jméno|PIN (4 číslice)|Přihlásit|Vytvořit účet|Host|Odhlásit|Špatné jméno nebo PIN.|Toto jméno je obsazené.|Zadej jméno s 2–20 písmeny nebo čísly a 4místný PIN.|Účty zůstávají jen v tomto prohlížeči. Zapomenutý PIN nelze obnovit. Nepoužívej PIN od karty či telefonu.",
+de:"Anmelden|Name|PIN (4 Ziffern)|Anmelden|Konto erstellen|Gast|Abmelden|Name oder PIN falsch.|Der Name ist vergeben.|Name mit 2–20 Buchstaben oder Zahlen und 4-stellige PIN.|Konten bleiben nur in diesem Browser. Eine vergessene PIN ist verloren. Nutze keine Karten- oder Handy-PIN.",
+hu:"Bejelentkezés|Név|PIN (4 számjegy)|Belépés|Fiók létrehozása|Vendég|Kijelentkezés|Hibás név vagy PIN.|Ez a név foglalt.|2–20 betűs vagy számos nevet és 4 jegyű PIN-t adj meg.|A fiókok csak ebben a böngészőben vannak. Az elfelejtett PIN nem állítható vissza. Ne használd a kártya vagy telefon PIN-jét.",
+es:"Iniciar sesión|Nombre|PIN (4 cifras)|Entrar|Crear cuenta|Invitado|Salir|Nombre o PIN incorrecto.|Ese nombre ya existe.|Usa un nombre de 2 a 20 letras o números y un PIN de 4 cifras.|Las cuentas solo se guardan en este navegador. Un PIN olvidado no se recupera. No uses el de tu tarjeta o teléfono.",
+fr:"Connexion|Nom|PIN (4 chiffres)|Se connecter|Créer un compte|Invité|Déconnexion|Nom ou PIN incorrect.|Ce nom est pris.|Un nom de 2 à 20 lettres ou chiffres et un PIN à 4 chiffres.|Les comptes restent dans ce navigateur. Un PIN oublié est perdu. N’utilise pas celui de ta carte ou de ton téléphone."};
+const a=n=>(AU[S.lang]||AU.en).split("|")[n];
+function authLabels(){
+  [["atitle",0],["ln",1],["lp",2],["alogin",3],["anew",4],["aguest",5],["logout",6],["anote",10]].forEach(([id,n])=>$(id).textContent=a(n));
+}
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+async function enter(create){
+  const name=$("an").value.trim(),pin=$("ap").value,id=name.toLowerCase();
+  if(!/^[\p{L}\p{N} _-]{2,20}$/u.test(name)||!/^\d{4}$/.test(pin)){$("amsg").textContent=a(9);return}
+  const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(id+":"+pin));
+  const hash=Array.from(new Uint8Array(bytes)).join("."),users=read("pyusers")||{},known=Object.hasOwn(users,"u:"+id);
+  if(create&&known){$("amsg").textContent=a(8);return}
+  if(!create&&(!known||users["u:"+id]!==hash)){$("amsg").textContent=a(7);return}
+  const first=!Object.keys(users).length;
+  KEY="py2:"+id;
+  if(create){
+    users["u:"+id]=hash;
+    if(!first)S={lang:S.lang,level:null,i:0,done:{},code:{},v:5};
+    S.name=name;
+    try{localStorage.setItem("pyusers",JSON.stringify(users));if(first)localStorage.removeItem("py2")}catch(e){}
+    save();
+  }else S=read(KEY)||{lang:S.lang,level:null,i:0,done:{},code:{},v:5,name};
+  $("auth").close();show();
+}
+function openAuth(){$("an").value=$("ap").value=$("amsg").textContent="";$("auth").showModal()}
+$("alogin").onclick=()=>enter(false);
+$("anew").onclick=()=>enter(true);
+$("ap").onkeydown=e=>{if(e.key==="Enter")enter(false)};
+$("aguest").onclick=()=>{KEY="py2";S=read(KEY)||{lang:S.lang,level:null,i:0,done:{},code:{},v:5};$("auth").close();show()};
+$("auth").oncancel=e=>e.preventDefault();
+$("logout").onclick=()=>{save();openAuth()};
 if(!U[S.lang])S.lang="en";
 show();
+openAuth();
 </script>
 </body>
 </html>
